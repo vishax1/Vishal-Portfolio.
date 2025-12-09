@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vishal Kumar | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #020617;
+      --card: #020617;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1e293b, #020617 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #020617, #020617dd);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      font-size: 0.85rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    nav a:hover {
+      border-color: var(--accent-soft);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+      gap: 24px;
+      margin-top: 28px;
+      margin-bottom: 24px;
+    }
+
+    .hero-main {
+      padding: 24px 22px;
+      border-radius: 24px;
+      background: radial-gradient(circle at top left, #1f2937, #020617);
+      border: 1px solid var(--border);
+    }
+
+    .hero-main h1 {
+      font-size: 1.9rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-main .tagline {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-main .highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-main p {
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      max-width: 90%;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      background-color: rgba(15, 23, 42, 0.95);
+      color: var(--muted);
+    }
+
+    .badge.accent {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .hero-links a {
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hero-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .hero-side {
+      padding: 18px 18px;
+      border-radius: 22px;
+      background-color: rgba(15, 23, 42, 0.98);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-side h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-side p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-side ul {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-side ul li::before {
+      content: "• ";
+      color: var(--accent);
+    }
+
+    .section {
+      margin-top: 24px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 18px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .skills-list span {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: rgba(15, 23, 42, 0.9);
+    }
+
+    .card {
+      border-radius: 18px;
+      padding: 12px 12px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .card h3 {
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .card .meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card ul {
+      padding-left: 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .card ul li {
+      margin-bottom: 2px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .cert-list,
+    .edu-list {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .cert-list li,
+    .edu-list li {
+      margin-bottom: 4px;
+    }
+
+    .cert-list span.label {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .footer {
+      margin-top: 26px;
+      font-size: 0.75rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      header {
+        border-radius: 20px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .page {
+        padding-inline: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Top Bar -->
+    <header>
+      <div class="brand">Vishal Kumar</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="about">
+      <div class="hero-main">
+        <h1>Full-Stack & GenAI Enthusiast</h1>
+        <div class="tagline">
+          MCA @ Alliance University • <span class="highlight">Building real-world web & AI projects</span>
+        </div>
+        <p>
+          I’m Vishal Kumar, an MCA student focused on full-stack web
+          development, AI, and modern UI/UX. I enjoy turning ideas into
+          functional, user-centric digital products—from e-commerce platforms
+          and virtual try-on systems to resume analyzers powered by GenAI.
+        </p>
+
+        <div class="hero-badges">
+          <span class="badge accent">Full-Stack Development</span>
+          <span class="badge">GenAI & NLP</span>
+          <span class="badge">Django & Python</span>
+          <span class="badge">Vue / Angular / JS</span>
+        </div>
+
+        <div class="hero-links">
+          <a href="mailto:gvishu097@gmail.com">📩 Email</a>
+          <a href="https://www.linkedin.com/in/vishal-gupta-1381b8333" target="_blank">🔗 LinkedIn</a>
+          <a href="https://github.com/vishaxl" target="_blank">💻 GitHub</a>
+          <a href="https://leetcode.com/u/IX3eQ3PMFo/" target="_blank">🧠 LeetCode</a>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div>
+          <h3>Quick Snapshot</h3>
+          <p>
+            Master of Computer Applications (2023–2025) with hands-on
+            experience in web development, AI tools, and building complete
+            end-to-end projects.
+          </p>
+        </div>
+        <div>
+          <h3>What I’ve been doing</h3>
+          <ul>
+            <li>Building full-stack apps & clones (Netflix, Spotify, Florista)</li>
+            <li>Working with GenAI & OpenAI API for smart tools</li>
+            <li>Experimenting with Django, Streamlit & data-driven apps</li>
+            <li>Organizing coding events & technical workshops</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Programming</h3>
+          <div class="skills-list">
+            <span>Python</span>
+            <span>JavaScript</span>
+            <span>C++</span>
+            <span>Java</span>
+            <span>C</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Web & Frameworks</h3>
+          <div class="skills-list">
+            <span>Vue.js</span>
+            <span>Angular</span>
+            <span>PHP</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Streamlit</span>
+            <span>Django</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Databases</h3>
+          <div class="skills-list">
+            <span>MySQL</span>
+            <span>SQL</span>
+            <span>MongoDB</span>
+            <span>NewSQL</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Tools & Other</h3>
+          <div class="skills-list">
+            <span>Git & GitHub</span>
+            <span>VS Code</span>
+            <span>Figma</span>
+            <span>Jupyter Notebook</span>
+            <span>OpenAI API</span>
+            <span>AWS Basics</span>
+            <span>UI/UX Design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid">
+        <article class="card">
+          <h3>AI-Powered Resume Analyzer</h3>
+          <p class="meta">GenAI • NLP • Streamlit • OpenAI API</p>
+          <p>
+            An AI-driven ATS-style tool that analyzes resumes against job
+            descriptions using GPT models and embeddings.
+          </p>
+          <ul>
+            <li>Computes ATS score & resume–JD similarity using embeddings.</li>
+            <li>Extracts skills and highlights missing keywords.</li>
+            <li>Generates improvement suggestions for better job match.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Virtual Try-On Wardrobe System</h3>
+          <p class="meta">Frontend UI • Interactive Experience</p>
+          <p>
+            A virtual try-on experience that helps users preview outfits online
+            before visiting a physical store.
+          </p>
+          <ul>
+            <li>Built responsive UI components and smooth outfit transitions.</li>
+            <li>Designed user-friendly selection flow for clothes.</li>
+            <li>Improved shopping experience with digital previews.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Florista – E-Commerce Website</h3>
+          <p class="meta">Full Stack • PHP • MySQL</p>
+          <p>
+            A full-stack flower shop platform with cart, product catalog and
+            admin management.
+          </p>
+          <ul>
+            <li>Implemented product listing, cart, and order flow.</li>
+            <li>Created admin panel for product & inventory management.</li>
+            <li>Used MySQL for database-driven architecture.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Netflix Landing Page Clone</h3>
+          <p class="meta">HTML • CSS • JavaScript</p>
+          <p>
+            A pixel-perfect, responsive clone of the Netflix landing page.
+          </p>
+          <ul>
+            <li>Recreated layout, hero banners and content rows.</li>
+            <li>Added animations & responsiveness across screen sizes.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Spotify UI Clone</h3>
+          <p class="meta">Frontend UI • Animations</p>
+          <p>
+            An interactive Spotify-inspired UI focusing on clean layout and
+            motion.
+          </p>
+          <ul>
+            <li>Designed playlist sections, side navigation and player feel.</li>
+            <li>Implemented subtle animations for a modern look.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Complaint Management System</h3>
+          <p class="meta">Django • MySQL • Auth</p>
+          <p>
+            A role-based complaint portal for managing issues in institutes or
+            organizations.
+          </p>
+          <ul>
+            <li>User login, complaint submission & status tracking.</li>
+            <li>Admin dashboard to manage and resolve complaints.</li>
+            <li>Structured models in MySQL with validation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="section" id="certifications">
+      <h2 class="section-title">Certifications</h2>
+      <ul class="cert-list">
+
+        <li>
+          <span class="label">Machine Learning and NLP Basics</span> – Edureka
+          (<a href="https://coursera.org/share/360cfe6aa0e0fa8d484d7763f3393554" target="_blank">View Certificate</a>)
+        </li>
+        <li>
+          <span class="label">Introduction to Software Engineering</span> – IBM
+          (<a href="https://coursera.org/share/3f9b3707e54113752885a61a408604c3" target="_blank">View Certificate</a>)
+        </li>
+        <li>
+          <span class="label">Fundamentals of Reinforcement Learning</span> –
+          University of Alberta
+          (<a href="https://coursera.org/share/46fade6ddb575ccd8c8bf81cbb2d496d" target="_blank">View Certificate</a>)
+        </li>
+        <li>
+          <span class="label">The Bits and Bytes of Computer Networking</span>
+          – Google
+          (<a href="https://coursera.org/share/d6f5ae5f994d5b5be150f19046e88eb2" target="_blank">View Certificate</a>)
+        </li>
+        <li>
+          <span class="label">Generative AI: Introduction and Applications</span>
+          – IBM
+          (<a href="https://coursera.org/share/187eade154d6dabf30fcbe05a4b5dc96" target="_blank">View Certificate</a>)
+        </li>
+        <li>
+          <span class="label">Machine Learning: Classification</span> –
+          University of Washington
+          (<a href="https://coursera.org/share/c903fd4b11d1817b89f6b2a9b7fe495d" target="_blank">View Certificate</a>)
+        </li>
+        <li>
+          <span class="label">Python Project for Data Science</span> – IBM
+          (<a href="https://coursera.org/share/81c34906876e9e3ce49ffe1951cb5c88" target="_blank">View Certificate</a>)
+        </li>
+        <li>
+          <span class="label">Introduction to Databases</span> – Meta
+          (<a href="https://coursera.org/share/4806dfb882c6383ba431f091034d4ef5" target="_blank">View Certificate</a>)
+        </li>
+        <li>
+          <span class="label">HTML, CSS & JavaScript for Web Developers</span> –
+          Johns Hopkins University
+          (<a href="https://coursera.org/share/66b4acaa941db8d98c2645ee4eac23a8" target="_blank">View Certificate</a>)
+        </li>
+        <li>
+          <span class="label">Foundations of UX Design</span> – Google
+          (<a href="https://coursera.org/share/0fb72f72976ebf391a5a218453d20e33" target="_blank">View Certificate</a>)
+        </li>
+        <li>
+          <span class="label">Data Analysis with R</span> – IBM
+          (<a href="https://coursera.org/share/9930497274cf123c06d6fd8534d84125" target="_blank">View Certificate</a>)
+        </li>
+      </ul>
+    </section>
+
+    <!-- Education & Extra -->
+    <section class="section" id="education">
+      <h2 class="section-title">Education & Extra</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Education</h3>
+          <ul class="edu-list">
+            <li>
+              <strong>MCA</strong> – Alliance University, Bengaluru<br />
+              <span class="meta">2023 – 2025</span>
+            </li>
+            <li>
+              <strong>BCA</strong> – Integral University<br />
+              <span class="meta">2021 – 2024</span>
+            </li>
+            <li>
+              <strong>HSC</strong> – Avadh Collegiate (77.6%)<br />
+              <span class="meta">2021</span>
+            </li>
+            <li>
+              <strong>SSLC</strong> – Avadh Collegiate (72%)<br />
+              <span class="meta">2018</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Extra-Curricular & Leadership</h3>
+          <ul class="edu-list">
+            <li>Managed teams during technical events and coding fests.</li>
+            <li>Organized workshops and coding sessions for peers.</li>
+            <li>Helped conduct coding competitions & hackathon-style events.</li>
+            <li>Actively involved in event coordination & leadership roles.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="card">
+        <p>
+          I’m open to internships, full-time roles, and collaboration on
+          interesting web / AI projects.
+        </p>
+        <p>
+          📩 <a href="mailto:gvishu097@gmail.com">gvishu097@gmail.com</a> |
+          <a href="mailto:kvishalMCA24@ced.alliance.edu">kvishalMCA24@ced.alliance.edu</a>
+        </p>
+        <p>
+          🔗 <a href="https://www.linkedin.com/in/vishal-gupta-1381b8333" target="_blank">LinkedIn</a> •
+          💻 <a href="https://github.com/vishaxl" target="_blank">GitHub</a> •
+          🧠 <a href="https://leetcode.com/u/IX3eQ3PMFo/" target="_blank">LeetCode</a>
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © <span id="year"></span> Vishal Kumar • Built with HTML & CSS
+    </footer>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
